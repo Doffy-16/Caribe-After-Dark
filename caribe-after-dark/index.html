@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Caribe After Dark: sistema web de gestión de pedidos y comanda electrónica para un bar de Mocoa, Putumayo.">
+    <title>Inicio | Caribe After Dark</title>
+    <link rel="icon" href="img/logo.jpg">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Dancing+Script:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-bar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="img/logo.jpg" alt="Logo de Caribe After Dark">
+                <span>Caribe After Dark</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Mostrar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="proyecto.html">El proyecto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="modulos.html">Módulos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="carta.html">Carta</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a class="btn-neon" href="login.html"><i class="bi bi-person"></i> Iniciar sesión</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <header class="hero">
+            <span class="luna"></span>
+            <div class="container contenido">
+                <img class="logo-hero" src="img/logo.jpg" alt="Logo de Caribe After Dark">
+                <h1>CARIBE AFTER DARK</h1>
+                <p class="eslogan script">El calor del Caribe, después del atardecer</p>
+                <div class="acciones">
+                    <a href="carta.html" class="btn-neon"><i class="bi bi-cup-straw"></i> Ver carta</a>
+                    <a href="login.html" class="btn-neon-fill"><i class="bi bi-person"></i> Acceso del personal</a>
+                </div>
+            </div>
+            <svg class="palmas" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 220V150C60 130 110 160 170 190V220Z"/>
+  <path d="M110 220C118 160 122 110 140 60" stroke="#07041a" stroke-width="7" fill="none"/>
+  <ellipse cx="100" cy="58" rx="62" ry="9" transform="rotate(-25 100 58)"/>
+  <ellipse cx="182" cy="56" rx="62" ry="9" transform="rotate(25 182 56)"/>
+  <ellipse cx="140" cy="40" rx="55" ry="8" transform="rotate(-70 140 40)"/>
+  <ellipse cx="140" cy="48" rx="60" ry="8" transform="rotate(8 140 48)"/>
+  <path d="M290 220C296 170 300 140 312 105" stroke="#07041a" stroke-width="5" fill="none"/>
+  <ellipse cx="272" cy="104" rx="42" ry="6" transform="rotate(-22 272 104)"/>
+  <ellipse cx="350" cy="104" rx="42" ry="6" transform="rotate(22 350 104)"/>
+  <ellipse cx="312" cy="92" rx="38" ry="6" transform="rotate(-70 312 92)"/>
+  <path d="M1180 220C1170 170 1178 120 1200 70" stroke="#07041a" stroke-width="7" fill="none"/>
+  <ellipse cx="1150" cy="70" rx="64" ry="9" transform="rotate(-22 1150 70)"/>
+  <ellipse cx="1244" cy="70" rx="64" ry="9" transform="rotate(24 1244 70)"/>
+  <ellipse cx="1200" cy="52" rx="55" ry="8" transform="rotate(-72 1200 52)"/>
+  <path d="M1330 220C1334 180 1344 150 1360 120" stroke="#07041a" stroke-width="5" fill="none"/>
+  <ellipse cx="1325" cy="120" rx="44" ry="6" transform="rotate(-20 1325 120)"/>
+  <ellipse cx="1396" cy="120" rx="44" ry="6" transform="rotate(22 1396 120)"/>
+  <path d="M1300 220V176H1440V220Z"/>
+</svg>
+        </header>
+
+        <section class="seccion">
+            <div class="container">
+                <div class="titulo-seccion revelar"><h2>Carta digital</h2><div class="subtitulo">Bebidas · Tragos · Cócteles</div><div class="linea"><i class="bi bi-cup-straw"></i></div></div>
+                <div class="row g-4 justify-content-center">
+                <div class="col-6 col-md-4 col-lg revelar">
+                    <a href="carta.html" class="categoria d-block text-decoration-none">
+                        <img src="img/icono-cocteles.jpg" alt="Cócteles">
+                        <h3 class="text-white">Cócteles</h3>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg revelar">
+                    <a href="carta.html" class="categoria d-block text-decoration-none">
+                        <img src="img/icono-ron.jpg" alt="Ron">
+                        <h3 class="text-white">Ron</h3>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg revelar">
+                    <a href="carta.html" class="categoria d-block text-decoration-none">
+                        <img src="img/icono-cerveza.jpg" alt="Cerveza">
+                        <h3 class="text-white">Cerveza</h3>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg revelar">
+                    <a href="carta.html" class="categoria d-block text-decoration-none">
+                        <img src="img/icono-whisky.jpg" alt="Whisky">
+                        <h3 class="text-white">Whisky</h3>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg revelar">
+                    <a href="carta.html" class="categoria d-block text-decoration-none">
+                        <img src="img/icono-otros.jpg" alt="Otros tragos">
+                        <h3 class="text-white">Otros tragos</h3>
+                    </a>
+                </div>
+                </div>
+                <p class="text-center mt-4" style="color:#b4abd9"><i class="bi bi-telephone" style="color:#e83fd0"></i> Contacto: <strong class="text-white">320*****41</strong></p>
+            </div>
+        </section>
+
+        <section class="seccion alt">
+            <div class="container">
+                <div class="titulo-seccion revelar"><h2>Un solo canal para todo el bar</h2><div class="subtitulo">Gestión de pedidos y comanda electrónica</div><div class="linea"><i class="bi bi-cup-straw"></i></div></div>
+                <div class="row g-4">
+                    <div class="col-lg-6 revelar">
+                        <p class="lead text-white">Caribe After Dark es una aplicación web que integra y automatiza el ciclo de respuesta del bar, desde la toma del pedido hasta su despacho y registro.</p>
+                        <p style="color:#b4abd9">Hoy la coordinación entre mesero, barman y cajero depende de la memoria y la comunicación verbal. Nuestra propuesta la reemplaza por un sistema que da seguimiento a cada pedido en tiempo real, especialmente en las horas de mayor demanda.</p>
+                        <a href="proyecto.html" class="btn-neon mt-2">Conocer el proyecto <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="row g-3">
+                            <div class="col-sm-6 revelar"><div class="tarjeta"><div class="icono"><i class="bi bi-diagram-3"></i></div><h3>Cola FIFO</h3><p>El barman prepara los pedidos en el orden en que fueron recibidos.</p></div></div>
+                            <div class="col-sm-6 revelar"><div class="tarjeta"><div class="icono cian"><i class="bi bi-eye"></i></div><h3>Estados visibles</h3><p>Cada pedido muestra en qué etapa está, quién es responsable y cuánto tiempo lleva.</p></div></div>
+                            <div class="col-sm-6 revelar"><div class="tarjeta"><div class="icono oro"><i class="bi bi-cash-coin"></i></div><h3>Cobro registrado</h3><p>Cada transacción queda guardada automáticamente en la caja.</p></div></div>
+                            <div class="col-sm-6 revelar"><div class="tarjeta"><div class="icono"><i class="bi bi-bar-chart-line"></i></div><h3>Reportes y menú</h3><p>El gerente consulta ventas, gestiona inventario y actualiza la carta.</p></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="container">
+                <div class="titulo-seccion revelar"><h2>Así viaja un pedido</h2><div class="subtitulo">De la mesa a la caja</div><div class="linea"><i class="bi bi-cup-straw"></i></div></div>
+                <div class="flujo">
+            <div class="paso revelar"><div class="num">1</div><i class="bi bi-pencil-square"></i><h3>Pedido recibido</h3><p class="small mb-0" style="color:#b4abd9">El mesero registra el pedido en la mesa.</p></div>
+            <div class="paso revelar"><div class="num">2</div><i class="bi bi-fire"></i><h3>En preparación</h3><p class="small mb-0" style="color:#b4abd9">El barman lo toma de su cola FIFO.</p></div>
+            <div class="paso revelar"><div class="num">3</div><i class="bi bi-bell"></i><h3>Listo</h3><p class="small mb-0" style="color:#b4abd9">El barman notifica al mesero.</p></div>
+            <div class="paso revelar"><div class="num">4</div><i class="bi bi-box-arrow-right"></i><h3>Entregado</h3><p class="small mb-0" style="color:#b4abd9">El mesero lo lleva a la mesa.</p></div>
+            <div class="paso revelar"><div class="num">5</div><i class="bi bi-receipt"></i><h3>Pagado</h3><p class="small mb-0" style="color:#b4abd9">La caja cobra y entrega el recibo.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion alt">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-5 revelar">
+                        <div class="marco-img"><img src="img/ambiente-bar.jpg" alt="Barra del bar junto a la playa al atardecer"></div>
+                    </div>
+                    <div class="col-lg-7 revelar">
+                        <h2>¿Eres parte del equipo?</h2>
+                        <p style="color:#b4abd9">El sistema tiene módulos para cuatro roles: gerente, mesero, barman y cajero. Cada usuario accede solo a las funciones que le corresponden; el gerente tiene el control total.</p>
+                        <div class="d-flex flex-wrap gap-3 mt-3">
+                            <a href="login.html" class="btn-neon-fill"><i class="bi bi-box-arrow-in-right"></i> Iniciar sesión</a>
+                            <a href="modulos.html" class="btn-neon">Ver módulos</a>
+                        </div>
+                        <p class="mt-4 mb-0" style="color:#b4abd9"><i class="bi bi-geo-alt" style="color:#e83fd0"></i> Avenida Colombia, Local 101, Mocoa &nbsp;·&nbsp; <i class="bi bi-clock" style="color:#e83fd0"></i> 5:00 p. m. a 12:00 a. m.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie-pagina">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <div class="marca"><img src="img/logo.jpg" alt="Logo"><strong class="script" style="font-size:1.6rem;color:#f6c88a">Caribe After Dark</strong></div>
+                    <p>El calor del Caribe, después del atardecer. Sistema web de gestión de pedidos y comanda electrónica para un bar de Mocoa, Putumayo.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="proyecto.html">El proyecto</a></li>
+                        <li><a href="modulos.html">Módulos</a></li>
+                        <li><a href="carta.html">Carta</a></li>
+                        <li><a href="login.html">Iniciar sesión</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h4>Visítanos</h4>
+                    <ul>
+                        <li><i class="bi bi-geo-alt"></i> Avenida Colombia, Local 101</li>
+                        <li><i class="bi bi-geo"></i> Mocoa, Putumayo</li>
+                        <li><i class="bi bi-clock"></i> 5:00 p. m. a 12:00 a. m.</li>
+                        <li><i class="bi bi-telephone"></i> 320*****41</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="legal">Caribe After Dark — El calor del Caribe, después del atardecer. © 2026<br>
+            <span style="color:#b4abd9">Proyecto académico · Programación Orientada a la Web · Institución Universitaria del Putumayo</span></div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

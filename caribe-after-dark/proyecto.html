@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Caribe After Dark: sistema web de gestión de pedidos y comanda electrónica para un bar de Mocoa, Putumayo.">
+    <title>El proyecto | Caribe After Dark</title>
+    <link rel="icon" href="img/logo.jpg">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Dancing+Script:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-bar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="img/logo.jpg" alt="Logo de Caribe After Dark">
+                <span>Caribe After Dark</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Mostrar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="proyecto.html">El proyecto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="modulos.html">Módulos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="carta.html">Carta</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a class="btn-neon" href="login.html"><i class="bi bi-person"></i> Iniciar sesión</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="titulo-pagina">
+        <div class="container">
+            <h1>El proyecto</h1>
+            <p>Una solución web para ordenar la atención de un bar en Mocoa, Putumayo.</p>
+        </div>
+    </section>
+
+    <main>
+        <section class="seccion">
+            <div class="container">
+                <div class="titulo-seccion revelar"><h2>La problemática</h2><div class="subtitulo">Lo que ocurre hoy</div><div class="linea"><i class="bi bi-cup-straw"></i></div></div>
+                <div class="row g-4">
+                    <div class="col-lg-7 revelar">
+                        <div class="bloque mb-4"><h3>Descripción</h3>
+                            <p style="color:#b4abd9">En un bar de Mocoa, la coordinación entre el mesero, el barman y el cajero depende de la memoria y de la comunicación verbal. El resultado es desorden en el servicio, descontrol en el inventario y errores frecuentes durante las horas de mayor afluencia.</p></div>
+                        <div class="bloque"><h3>Situación actual</h3>
+                            <p style="color:#b4abd9">Los pedidos se toman con anotaciones en papel y comunicación verbal, y luego se trasladan de forma verbal al barman o a la caja.</p></div>
+                    </div>
+                    <div class="col-lg-5 revelar">
+                        <div class="tarjeta">
+                            <h3><i class="bi bi-people" style="color:#e83fd0"></i> Población afectada</h3>
+                            <ul class="lista-check">
+                                <li><strong class="text-white">Personal del bar</strong> (meseros, barman y cajero): presión y estrés por la cantidad de tareas y la falta de coordinación.</li>
+                                <li><strong class="text-white">Clientes:</strong> insatisfechos por la espera prolongada y los errores en sus pedidos.</li>
+                                <li><strong class="text-white">Administrador o gerente:</strong> sin seguimiento confiable de ventas e ingresos exactos.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion alt">
+            <div class="container">
+                <div class="titulo-seccion revelar"><h2>Dificultades identificadas</h2><div class="subtitulo">Cuatro puntos críticos</div><div class="linea"><i class="bi bi-cup-straw"></i></div></div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3 revelar"><div class="tarjeta"><div class="icono"><i class="bi bi-activity"></i></div><h3>Sin seguimiento en tiempo real</h3><p>No hay seguimiento del flujo del pedido mientras ocurre.</p></div></div>
+                    <div class="col-md-6 col-lg-3 revelar"><div class="tarjeta"><div class="icono"><i class="bi bi-question-circle"></i></div><h3>Estado desconocido</h3><p>No se sabe en qué estado está cada pedido.</p></div></div>
+                    <div class="col-md-6 col-lg-3 revelar"><div class="tarjeta"><div class="icono"><i class="bi bi-people"></i></div><h3>Descoordinación en hora pico</h3><p>Los roles del personal no se coordinan cuando llega la mayor afluencia.</p></div></div>
+                    <div class="col-md-6 col-lg-3 revelar"><div class="tarjeta"><div class="icono"><i class="bi bi-clipboard-data"></i></div><h3>Control limitado</h3><p>Pagos y pedidos no se registran automáticamente, lo que dificulta el inventario y los ingresos.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="container">
+                <div class="titulo-seccion revelar"><h2>Consecuencias</h2><div class="subtitulo">Lo que está en juego</div><div class="linea"><i class="bi bi-cup-straw"></i></div></div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3 revelar"><div class="tarjeta"><div class="icono cian"><i class="bi bi-arrow-left-right"></i></div><h3>Confusión en la entrega</h3><p>Alta probabilidad de errores al llevar las bebidas a la mesa correcta en horas pico.</p></div></div>
+                    <div class="col-md-6 col-lg-3 revelar"><div class="tarjeta"><div class="icono"><i class="bi bi-emoji-frown"></i></div><h3>Pérdida de clientes</h3><p>Los tiempos de espera excesivos y la confusión en los pedidos generan insatisfacción.</p></div></div>
+                    <div class="col-md-6 col-lg-3 revelar"><div class="tarjeta"><div class="icono oro"><i class="bi bi-graph-down"></i></div><h3>Sin datos confiables</h3><p>El administrador no conoce los productos más vendidos ni los ingresos diarios reales.</p></div></div>
+                    <div class="col-md-6 col-lg-3 revelar"><div class="tarjeta"><div class="icono"><i class="bi bi-database-exclamation"></i></div><h3>Riesgo de duplicidad</h3><p>Se requiere un modelo de datos que valide estados, tiempos y responsables de cada pedido.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion alt">
+            <div class="container" style="max-width:900px">
+                <div class="cita revelar">
+                    <small>Pregunta problema</small>
+                    <p>¿Cómo mejorar el ciclo de respuesta y la precisión en la entrega de pedidos en un bar de Mocoa mediante el diseño de un sistema web unificado que conecte la operación de meseros, barman y cajeros en tiempo real?</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="container">
+                <div class="titulo-seccion revelar"><h2>Objetivos</h2><div class="subtitulo">Hacia dónde vamos</div><div class="linea"><i class="bi bi-cup-straw"></i></div></div>
+                <div class="row g-4">
+                    <div class="col-lg-5 revelar">
+                        <div class="tarjeta" style="border-color:#f6c88a">
+                            <span class="etiqueta-rol">Objetivo general</span>
+                            <p class="text-white mb-0">Diseñar una aplicación que integre y automatice la información del ciclo de respuesta del bar —desde la toma del pedido hasta su despacho y registro— con el fin de reducir la ineficiencia operativa causada por la ausencia de un sistema unificado.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-7 revelar">
+                        <div class="tarjeta">
+                            <span class="etiqueta-rol">Objetivos específicos</span>
+                            <ul class="lista-check mb-0">
+                                <li>Definir el modelo de datos y las reglas de negocio que garanticen la trazabilidad y consistencia de cada pedido (estados, tiempos y responsables), evitando duplicidad o pérdida de información.</li>
+                                <li>Diseñar la arquitectura y las interfaces que integren en un único canal la comunicación entre mesero, barman y cajero.</li>
+                                <li>Documentar el flujo automatizado mediante diagramas de proceso y casos de uso, como guía para la implementación y el mantenimiento futuro.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="cita mt-4 revelar"><small>Justificación</small>
+                    <p>Ofrece una solución real a la problemática del bar en la atención, el proceso y el manejo de la información durante el servicio al cliente, para que sea más eficiente y menos caótico en las horas de mayor congestión.</p></div>
+            </div>
+        </section>
+
+        <section class="seccion alt">
+            <div class="container">
+                <div class="titulo-seccion revelar"><h2>Boceto inicial</h2><div class="subtitulo">Página principal</div><div class="linea"><i class="bi bi-cup-straw"></i></div></div>
+                <div class="row justify-content-center"><div class="col-lg-9 revelar">
+                    <div class="marco-img"><img src="img/boceto-pagina-principal.jpg" alt="Boceto inicial de la página principal de Caribe After Dark"></div>
+                    <p class="pie-img">Figura 1. Boceto inicial de la página principal del sitio web.</p>
+                </div></div>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="container" style="max-width:800px">
+                <div class="titulo-seccion revelar"><h2>Equipo</h2><div class="subtitulo">Taller grupal</div><div class="linea"><i class="bi bi-cup-straw"></i></div></div>
+                <div class="tarjeta revelar text-center">
+                    <p class="mb-3">Benavides Jajoy Enid Yanira &nbsp;·&nbsp; Medina Ortiz Hector David &nbsp;·&nbsp; Perdomo Delgado Dana Sofia</p>
+                    <p class="mb-0"><strong class="text-white">Programación Orientada a la Web</strong> · Tecnología en Desarrollo de Software<br>Facultad de Ingeniería y Ciencias Básicas · Institución Universitaria del Putumayo<br>Docente: Silva Cuellar Ingry Nathaly</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie-pagina">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <div class="marca"><img src="img/logo.jpg" alt="Logo"><strong class="script" style="font-size:1.6rem;color:#f6c88a">Caribe After Dark</strong></div>
+                    <p>El calor del Caribe, después del atardecer. Sistema web de gestión de pedidos y comanda electrónica para un bar de Mocoa, Putumayo.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="proyecto.html">El proyecto</a></li>
+                        <li><a href="modulos.html">Módulos</a></li>
+                        <li><a href="carta.html">Carta</a></li>
+                        <li><a href="login.html">Iniciar sesión</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h4>Visítanos</h4>
+                    <ul>
+                        <li><i class="bi bi-geo-alt"></i> Avenida Colombia, Local 101</li>
+                        <li><i class="bi bi-geo"></i> Mocoa, Putumayo</li>
+                        <li><i class="bi bi-clock"></i> 5:00 p. m. a 12:00 a. m.</li>
+                        <li><i class="bi bi-telephone"></i> 320*****41</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="legal">Caribe After Dark — El calor del Caribe, después del atardecer. © 2026<br>
+            <span style="color:#b4abd9">Proyecto académico · Programación Orientada a la Web · Institución Universitaria del Putumayo</span></div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
