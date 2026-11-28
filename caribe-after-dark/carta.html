@@ -11,6 +11,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Dancing+Script:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/carta.css">
 </head>
 <body>
 
@@ -47,16 +48,17 @@
     </section>
 
     <main>
-        <section class="seccion">
+        <section class="seccion" id="bebidas">
             <div class="container">
-                <div class="titulo-seccion revelar"><h2>Nuestras categorías</h2><div class="subtitulo">Bebidas · Tragos · Cócteles</div><div class="linea"><i class="bi bi-cup-straw"></i></div></div>
+                <div class="titulo-seccion revelar"><h2>Nuestras categorías</h2><div class="subtitulo">Elige una categoría para ver sus bebidas</div><div class="linea"><i class="bi bi-cup-straw"></i></div></div>
                 <div class="row g-4 justify-content-center">
-                <div class="col-6 col-md-4 col-lg revelar"><div class="categoria"><img src="img/icono-cocteles.jpg" alt="Cócteles"><h3 class="text-white">Cócteles</h3></div></div>
-                <div class="col-6 col-md-4 col-lg revelar"><div class="categoria"><img src="img/icono-ron.jpg" alt="Ron"><h3 class="text-white">Ron</h3></div></div>
-                <div class="col-6 col-md-4 col-lg revelar"><div class="categoria"><img src="img/icono-cerveza.jpg" alt="Cerveza"><h3 class="text-white">Cerveza</h3></div></div>
-                <div class="col-6 col-md-4 col-lg revelar"><div class="categoria"><img src="img/icono-whisky.jpg" alt="Whisky"><h3 class="text-white">Whisky</h3></div></div>
-                <div class="col-6 col-md-4 col-lg revelar"><div class="categoria"><img src="img/icono-otros.jpg" alt="Otros tragos"><h3 class="text-white">Otros tragos</h3></div></div>
+                <div class="col-6 col-md-4 col-lg revelar"><button type="button" class="categoria w-100" data-cat="coctel" aria-controls="cartaBebidas" aria-pressed="false"><img src="img/icono-cocteles.jpg" alt="Cócteles"><h3 class="text-white">Cócteles</h3></button></div>
+                <div class="col-6 col-md-4 col-lg revelar"><button type="button" class="categoria w-100" data-cat="ron" aria-controls="cartaBebidas" aria-pressed="false"><img src="img/icono-ron.jpg" alt="Ron"><h3 class="text-white">Ron</h3></button></div>
+                <div class="col-6 col-md-4 col-lg revelar"><button type="button" class="categoria w-100" data-cat="cerveza" aria-controls="cartaBebidas" aria-pressed="false"><img src="img/icono-cerveza.jpg" alt="Cerveza"><h3 class="text-white">Cerveza</h3></button></div>
+                <div class="col-6 col-md-4 col-lg revelar"><button type="button" class="categoria w-100" data-cat="whisky" aria-controls="cartaBebidas" aria-pressed="false"><img src="img/icono-whisky.jpg" alt="Whisky"><h3 class="text-white">Whisky</h3></button></div>
+                <div class="col-6 col-md-4 col-lg revelar"><button type="button" class="categoria w-100" data-cat="otro" aria-controls="cartaBebidas" aria-pressed="false"><img src="img/icono-otros.jpg" alt="Otros tragos"><h3 class="text-white">Otros tragos</h3></button></div>
                 </div>
+                <div id="cartaBebidas" class="carta-bebidas" aria-live="polite"></div>
             </div>
         </section>
 
@@ -84,6 +86,15 @@
             </div>
         </section>
     </main>
+
+    <div class="modal fade" id="modalBebida" tabindex="-1" aria-labelledby="modalBebidaTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-carta">
+                <div class="modal-header"><h2 class="modal-title h5" id="modalBebidaTitulo">Bebida</h2><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+                <div class="modal-body" id="modalBebidaCuerpo"></div>
+            </div>
+        </div>
+    </div>
 
     <footer class="pie-pagina">
         <div class="container">
@@ -118,6 +129,8 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/sistema/datos.js"></script>
+    <script src="js/carta.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>

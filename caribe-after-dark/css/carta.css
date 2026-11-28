@@ -1,0 +1,54 @@
+/* =====================================================================
+   Caribe After Dark — Carta digital ampliada (css/carta.css)
+   Se carga después de css/estilos.css y usa sus variables.
+   ===================================================================== */
+
+/* Las categorías ahora son botones seleccionables */
+button.categoria{display:block;cursor:pointer;color:inherit;font:inherit}
+button.categoria:focus-visible{outline:2px solid var(--cian);outline-offset:3px}
+.categoria.activa{border-color:var(--magenta);box-shadow:var(--brillo);background:linear-gradient(180deg,rgba(232,63,208,.16),var(--noche-3))}
+.categoria.activa h3{color:var(--oro)!important}
+
+/* Panel desplegable de bebidas */
+.carta-bebidas{margin-top:34px}
+.carta-bebidas.abierta .carta-panel{animation:desplegar-carta .45s ease both}
+@keyframes desplegar-carta{from{opacity:0;transform:translateY(-14px) scaleY(.97)}to{opacity:1;transform:none}}
+.carta-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  border-bottom:1px solid var(--borde);padding-bottom:12px;margin-bottom:22px}
+.carta-cab h3{font-size:1.35rem;margin:0}
+.carta-cab h3 i{color:var(--magenta)}
+.carta-cab span{color:var(--texto-suave);font-size:.9rem}
+
+/* Tarjeta de bebida */
+.bebida-card{position:relative;height:100%;display:flex;flex-direction:column;background:var(--noche-3);
+  border:1px solid var(--borde);border-radius:18px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.bebida-card:hover{transform:translateY(-6px);box-shadow:var(--brillo);border-color:var(--magenta)}
+.bebida-card img{width:100%;height:auto;aspect-ratio:264/240;object-fit:cover;display:block}
+.pixel{image-rendering:pixelated;image-rendering:crisp-edges}
+.bebida-card .cuerpo{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.bebida-card h4{font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;letter-spacing:0;margin-bottom:6px}
+.bebida-card .desc{color:var(--texto-suave);font-size:.86rem;line-height:1.45;margin-bottom:12px;flex:1}
+.bebida-card .pie{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.precio{font-family:'Cinzel',serif;color:var(--oro);font-size:1.1rem;text-shadow:0 0 12px rgba(246,200,138,.3)}
+.btn-ver{border:1px solid var(--magenta);background:transparent;color:#fff;border-radius:999px;padding:.3rem .8rem;font-size:.8rem;transition:all .2s}
+.btn-ver:hover{background:rgba(232,63,208,.22);box-shadow:var(--brillo)}
+.bebida-card.agotada img{filter:grayscale(.7) brightness(.7)}
+.etiqueta-agotada{position:absolute;top:10px;left:10px;z-index:1;background:rgba(251,113,133,.92);color:#2b0010;
+  font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:999px}
+.sin-bebidas{color:var(--texto-suave)}
+
+/* Ventana de detalle (modal de Bootstrap con la estética del sitio) */
+.modal-carta{background:var(--noche-3);border:1px solid var(--magenta);border-radius:20px;color:var(--texto);box-shadow:0 0 40px rgba(232,63,208,.35)}
+.modal-carta .modal-header{border-bottom:1px solid var(--borde)}
+.modal-carta .detalle-img{width:100%;max-width:330px;display:block;margin:0 auto;border-radius:16px;box-shadow:var(--brillo)}
+.modal-carta .detalle-ingr{color:var(--texto-suave);font-size:.9rem}
+
+@media (max-width:575px){
+  .bebida-card .cuerpo{padding:10px 12px 12px}
+  .bebida-card .desc{font-size:.8rem}
+  .bebida-card .pie{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  .carta-bebidas.abierta .carta-panel{animation:none}
+  .bebida-card,.bebida-card:hover{transition:none;transform:none}
+}

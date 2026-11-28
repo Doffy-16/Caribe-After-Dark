@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ñ<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -45,7 +45,7 @@
             <div class="container contenido">
                 <img class="logo-hero" src="img/logo.jpg" alt="Logo de Caribe After Dark">
                 <h1>CARIBE AFTER DARK</h1>
-                <p class="eslogan script">El calor del Caribe después del atardecer</p>
+                <p class="eslogan script">El calor del Caribe, después del atardecer</p>
                 <div class="acciones">
                     <a href="carta.html" class="btn-neon"><i class="bi bi-cup-straw"></i> Ver carta</a>
                     <a href="login.html" class="btn-neon-fill"><i class="bi bi-person"></i> Acceso del personal</a>
@@ -78,31 +78,31 @@
                 <div class="titulo-seccion revelar"><h2>Carta digital</h2><div class="subtitulo">Bebidas · Tragos · Cócteles</div><div class="linea"><i class="bi bi-cup-straw"></i></div></div>
                 <div class="row g-4 justify-content-center">
                 <div class="col-6 col-md-4 col-lg revelar">
-                    <a href="carta.html" class="categoria d-block text-decoration-none">
+                    <a href="carta.html?cat=coctel#bebidas" class="categoria d-block text-decoration-none">
                         <img src="img/icono-cocteles.jpg" alt="Cócteles">
                         <h3 class="text-white">Cócteles</h3>
                     </a>
                 </div>
                 <div class="col-6 col-md-4 col-lg revelar">
-                    <a href="carta.html" class="categoria d-block text-decoration-none">
+                    <a href="carta.html?cat=ron#bebidas" class="categoria d-block text-decoration-none">
                         <img src="img/icono-ron.jpg" alt="Ron">
                         <h3 class="text-white">Ron</h3>
                     </a>
                 </div>
                 <div class="col-6 col-md-4 col-lg revelar">
-                    <a href="carta.html" class="categoria d-block text-decoration-none">
+                    <a href="carta.html?cat=cerveza#bebidas" class="categoria d-block text-decoration-none">
                         <img src="img/icono-cerveza.jpg" alt="Cerveza">
                         <h3 class="text-white">Cerveza</h3>
                     </a>
                 </div>
                 <div class="col-6 col-md-4 col-lg revelar">
-                    <a href="carta.html" class="categoria d-block text-decoration-none">
+                    <a href="carta.html?cat=whisky#bebidas" class="categoria d-block text-decoration-none">
                         <img src="img/icono-whisky.jpg" alt="Whisky">
                         <h3 class="text-white">Whisky</h3>
                     </a>
                 </div>
                 <div class="col-6 col-md-4 col-lg revelar">
-                    <a href="carta.html" class="categoria d-block text-decoration-none">
+                    <a href="carta.html?cat=otro#bebidas" class="categoria d-block text-decoration-none">
                         <img src="img/icono-otros.jpg" alt="Otros tragos">
                         <h3 class="text-white">Otros tragos</h3>
                     </a>
@@ -164,208 +164,6 @@
                 </div>
             </div>
         </section>
-
-<!-- M4 - Paso 4.1: Galería de imágenes interactiva -->
-<section class="seccion" id="galeria">
-    <div class="container">
-
-        <div class="titulo-seccion revelar">
-            <h2>Galería</h2>
-            <div class="subtitulo">El ambiente y nuestras bebidas</div>
-            <div class="linea">
-                <i class="bi bi-images"></i>
-            </div>
-        </div>
-
-        <!-- Filtros de la galería -->
-        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4"
-             role="group" aria-label="Filtrar galería">
-
-            <button type="button"
-                    class="btn-neon galeria-filtro activo"
-                    data-grupo="todo"
-                    aria-pressed="true">
-                Todo
-            </button>
-
-            <button type="button"
-                    class="btn-neon galeria-filtro"
-                    data-grupo="ambiente"
-                    aria-pressed="false">
-                Ambiente
-            </button>
-
-            <button type="button"
-                    class="btn-neon galeria-filtro"
-                    data-grupo="bebidas"
-                    aria-pressed="false">
-                Bebidas
-            </button>
-        </div>
-
-        <!-- Imágenes de la galería -->
-        <div class="row g-3">
-
-            <div class="col-6 col-md-4 col-lg-3 galeria-item" data-grupo="ambiente">
-                <figure>
-                    <button type="button" aria-label="Ampliar imagen: Barra junto a la playa">
-                        <img src="img/ambiente-bar.jpg"
-                             alt="Barra del bar junto a la playa al atardecer"
-                             loading="lazy">
-                    </button>
-                    <figcaption>Barra junto a la playa</figcaption>
-                </figure>
-            </div>
-
-            <div class="col-6 col-md-4 col-lg-3 galeria-item" data-grupo="ambiente">
-                <figure>
-                    <button type="button" aria-label="Ampliar imagen: Atardecer entre palmeras">
-                        <img src="img/ambiente-atardecer.jpg"
-                             alt="Atardecer en el Caribe con palmeras"
-                             loading="lazy">
-                    </button>
-                    <figcaption>Atardecer entre palmeras</figcaption>
-                </figure>
-            </div>
-
-            <div class="col-6 col-md-4 col-lg-3 galeria-item" data-grupo="ambiente">
-                <figure>
-                    <button type="button" aria-label="Ampliar imagen: Bahía al caer la noche">
-                        <img src="img/ambiente-bahia.jpg"
-                             alt="Bahía del Caribe al caer la noche"
-                             loading="lazy">
-                    </button>
-                    <figcaption>Bahía al caer la noche</figcaption>
-                </figure>
-            </div>
-
-            <div class="col-6 col-md-4 col-lg-3 galeria-item" data-grupo="bebidas">
-                <figure>
-                    <button type="button" aria-label="Ampliar imagen: Piña Colada">
-                        <img src="img/bebidas/pina-colada.png"
-                             class="pixel"
-                             alt="Ilustración pixel art de una piña colada"
-                             loading="lazy">
-                    </button>
-                    <figcaption>Piña Colada</figcaption>
-                </figure>
-            </div>
-
-            <div class="col-6 col-md-4 col-lg-3 galeria-item" data-grupo="bebidas">
-                <figure>
-                    <button type="button" aria-label="Ampliar imagen: Laguna Azul">
-                        <img src="img/bebidas/laguna-azul.png"
-                             class="pixel"
-                             alt="Ilustración pixel art de un cóctel azul"
-                             loading="lazy">
-                    </button>
-                    <figcaption>Laguna Azul</figcaption>
-                </figure>
-            </div>
-
-            <div class="col-6 col-md-4 col-lg-3 galeria-item" data-grupo="bebidas">
-                <figure>
-                    <button type="button" aria-label="Ampliar imagen: Michelada">
-                        <img src="img/bebidas/michelada.png"
-                             class="pixel"
-                             alt="Ilustración pixel art de una michelada"
-                             loading="lazy">
-                    </button>
-                    <figcaption>Michelada</figcaption>
-                </figure>
-            </div>
-
-            <div class="col-6 col-md-4 col-lg-3 galeria-item" data-grupo="bebidas">
-                <figure>
-                    <button type="button" aria-label="Ampliar imagen: Mojito Caribeño">
-                        <img src="img/bebidas/mojito-caribeno.png"
-                             class="pixel"
-                             alt="Ilustración pixel art de un mojito"
-                             loading="lazy">
-                    </button>
-                    <figcaption>Mojito Caribeño</figcaption>
-                </figure>
-            </div>
-
-            <div class="col-6 col-md-4 col-lg-3 galeria-item" data-grupo="bebidas">
-                <figure>
-                    <button type="button" aria-label="Ampliar imagen: Whisky en las rocas">
-                        <img src="img/bebidas/whisky-rocas.png"
-                             class="pixel"
-                             alt="Ilustración pixel art de whisky en las rocas"
-                             loading="lazy">
-                    </button>
-                    <figcaption>Whisky en las rocas</figcaption>
-                </figure>
-            </div>
-
-        </div>
-
-        <p class="text-center small mt-3 mb-0" style="color:#b4abd9">
-            Toca una imagen para verla en grande y recorrer la galería con las flechas.
-        </p>
-
-    </div>
-</section>
-
-<!-- Modal de la galería -->
-<div class="modal fade"
-     id="modalGaleria"
-     tabindex="-1"
-     aria-label="Galería ampliada"
-     aria-hidden="true">
-
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-
-        <div class="modal-content modal-galeria">
-
-            <div class="modal-header">
-                <h2 class="modal-title h5">Galería</h2>
-
-                <button type="button"
-                        class="btn-close btn-close-white"
-                        data-bs-dismiss="modal"
-                        aria-label="Cerrar">
-                </button>
-            </div>
-
-            <div class="modal-body p-0">
-
-                <div id="carruselGaleria" class="carousel slide">
-
-                    <div class="carousel-inner"
-                         id="carruselGaleriaInterior">
-                    </div>
-
-                    <button class="carousel-control-prev"
-                            type="button"
-                            data-bs-target="#carruselGaleria"
-                            data-bs-slide="prev">
-
-                        <span class="carousel-control-prev-icon"
-                              aria-hidden="true"></span>
-
-                        <span class="visually-hidden">Anterior</span>
-                    </button>
-
-                    <button class="carousel-control-next"
-                            type="button"
-                            data-bs-target="#carruselGaleria"
-                            data-bs-slide="next">
-
-                        <span class="carousel-control-next-icon"
-                              aria-hidden="true"></span>
-
-                        <span class="visually-hidden">Siguiente</span>
-                    </button>
-
-                </div>
-            </div>
-
-        </div>
-    </div>
-</div>
-
     </main>
 
     <footer class="pie-pagina">

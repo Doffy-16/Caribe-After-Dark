@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Módulo del cajero: cobros, recibos y cierre de ventas del día.">
+    <title>Módulo Cajero | Caribe After Dark</title>
+    <link rel="icon" href="../img/logo.jpg">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Dancing+Script:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/sistema.css">
+</head>
+<body class="sistema">
+
+    <nav class="navbar navbar-bar sticky-top sistema-nav">
+        <div class="container-fluid px-3 px-lg-4 flex-nowrap">
+            <a class="navbar-brand" href="../index.html" title="Ir al sitio público">
+                <img src="../img/logo.jpg" alt="Logo de Caribe After Dark">
+                <span>Caribe After Dark</span>
+            </a>
+            <span class="etiqueta-rol d-none d-md-inline-block">Módulo cajero</span>
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <span class="reloj"><i class="bi bi-clock"></i> Caja · <span id="horaActual">--:--</span></span>
+                <span class="usuario-chip"><span class="avatar" id="avatarUsuario">C</span><span class="nombre-u" id="nombreUsuario">Cajero</span></span>
+                <button class="btn-neon btn-sm" id="btnSalir" type="button" aria-label="Cerrar sesión"><i class="bi bi-box-arrow-right"></i><span class="d-none d-sm-inline">Salir</span></button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="titulo-modulo">
+        <div class="container-fluid px-3 px-lg-4 d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+                <h1>Caja</h1>
+                <p>Cobra lo consumido, entrega el recibo y cierra las ventas del día.</p>
+            </div>
+            <div class="total-dia"><small>Recaudado hoy</small><strong id="totalDia">$0</strong></div>
+        </div>
+    </header>
+
+    <main class="container-fluid px-3 px-lg-4">
+        <div class="pestanas" role="tablist" aria-label="Secciones del módulo">
+            <button class="pestana" data-sec="cobros" type="button"><i class="bi bi-cash-stack"></i> Cobros <span class="insignia" id="insigniaCobros"></span></button>
+            <button class="pestana" data-sec="recibo" type="button"><i class="bi bi-receipt"></i> Recibo</button>
+            <button class="pestana" data-sec="reporte" type="button"><i class="bi bi-bar-chart-line"></i> Reporte del día</button>
+            <button class="pestana" data-sec="historial" type="button"><i class="bi bi-journal-check"></i> Historial</button>
+        </div>
+
+        <!-- ========== COBROS ========== -->
+        <section class="seccion-modulo" id="sec-cobros" aria-label="Cobros pendientes">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <p class="texto-suave mb-0">Pedidos listos o entregados esperando pago · se actualiza solo.</p>
+                <div class="subpestanas mb-0" id="filtrosCobro" role="group" aria-label="Filtrar cobros">
+                    <button class="filtro activo" data-filtro="" type="button">Todos</button>
+                    <button class="filtro" data-filtro="LISTO" type="button">Listos</button>
+                    <button class="filtro" data-filtro="ENTREGADO" type="button">Entregados</button>
+                </div>
+            </div>
+            <div class="row g-3" id="gridCobros"></div>
+        </section>
+
+        <!-- ========== RECIBO ========== -->
+        <section class="seccion-modulo" id="sec-recibo" aria-label="Vista previa del recibo">
+            <div id="contRecibo" class="panel">
+                <div class="vacio"><i class="bi bi-receipt"></i><h3>Sin recibo seleccionado</h3><p class="mb-0">Usa «Ver recibo» en Cobros o en el Historial.</p></div>
+            </div>
+        </section>
+
+        <!-- ========== REPORTE ========== -->
+        <section class="seccion-modulo" id="sec-reporte" aria-label="Reporte del día">
+            <div class="row g-3 mb-4" id="kpisDia"></div>
+            <div class="row g-4 mb-4">
+                <div class="col-lg-7"><div class="panel h-100"><h2>Ingresos por hora</h2><p class="subt">Pagos registrados hoy</p><div class="grafica"><canvas id="graficaHoras" aria-label="Ingresos por hora"></canvas></div></div></div>
+                <div class="col-lg-5"><div class="panel h-100"><h2>Métodos de pago</h2><p class="subt">Cobros de hoy</p><div class="grafica"><canvas id="graficaMetodos" aria-label="Métodos de pago"></canvas></div></div></div>
+            </div>
+            <div class="panel">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <h2 class="mb-0">Bebidas más vendidas hoy</h2>
+                    <button class="btn-neon btn-sm" type="button" id="btnCsvVentas"><i class="bi bi-download"></i> Exportar ventas del día</button>
+                </div>
+                <div class="ranking" id="topHoy"></div>
+            </div>
+        </section>
+
+        <!-- ========== HISTORIAL ========== -->
+        <section class="seccion-modulo" id="sec-historial" aria-label="Historial de pagos">
+            <div class="panel">
+                <h2>Pagos confirmados</h2>
+                <div class="table-responsive">
+                    <table class="tabla-datos">
+                        <thead><tr><th>Recibo</th><th>Fecha</th><th>Cliente / Mesa</th><th>Correo</th><th>Método</th><th class="num">Subtotal</th><th class="num">Imp.</th><th class="num">Propina</th><th class="num">Total</th><th></th></tr></thead>
+                        <tbody id="tablaPagos"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie-modulo">Caribe After Dark · Sistema de pedidos · Módulo cajero</footer>
+
+    <!-- Modal: registrar pago -->
+    <div class="capa-modal" id="modalCobrar" role="dialog" aria-modal="true" aria-labelledby="tituloCobrar">
+        <div class="ventana">
+            <div class="v-cab"><h2 id="tituloCobrar">Registrar pago</h2><button class="btn-cerrar" data-cerrar="modalCobrar" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button></div>
+            <div class="v-cuerpo">
+                <div class="d-flex justify-content-between align-items-center p-3 mb-3" style="background:var(--noche-2);border-radius:12px">
+                    <div><div style="font-family:Cinzel,serif;color:var(--oro)" id="cobrarId">—</div><div class="texto-suave small" id="cobrarInfo">—</div></div>
+                    <div class="text-end"><div class="texto-suave small text-uppercase">Total a cobrar</div><div style="font-family:Cinzel,serif;color:var(--oro);font-size:1.4rem" id="cobrarTotal">$0</div></div>
+                </div>
+                <div class="texto-suave small text-uppercase mb-2">Método de pago</div>
+                <div class="metodos" id="metodosPago"></div>
+                <div class="caja-cambio" id="cajaCambio" hidden>
+                    <label class="form-label" for="efectivoRecibido">Efectivo recibido</label>
+                    <input class="form-control" type="number" min="0" step="100" id="efectivoRecibido" placeholder="$ recibido del cliente" inputmode="numeric">
+                    <div class="resultado-cambio" id="resultadoCambio" hidden><span id="etqCambio">Cambio a devolver:</span><span class="valor" id="valorCambio">$0</span></div>
+                </div>
+                <div class="interruptor mt-2" id="filaPropina">
+                    <div><span class="text-white">Propina voluntaria (<span id="pctPropina">10</span>%)</span><small>Ley 1935 de 2018 — el cliente decide si la incluye</small></div>
+                    <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="conPropina" aria-label="Incluir propina"></div>
+                </div>
+            </div>
+            <div class="v-pie">
+                <button class="btn-neon btn-sm" data-cerrar="modalCobrar" type="button">Cancelar</button>
+                <button class="btn-neon-fill btn-sm" id="btnConfirmarPago" type="button"><i class="bi bi-check2-circle"></i> Confirmar pago</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: pago exitoso -->
+    <div class="capa-modal" id="modalPagoOk" role="dialog" aria-modal="true" aria-label="Pago confirmado">
+        <div class="ventana angosta">
+            <div class="v-cuerpo" id="cuerpoPagoOk"></div>
+            <div class="v-pie">
+                <button class="btn-neon btn-sm" type="button" id="btnVerReciboPagado">Ver recibo</button>
+                <button class="btn-neon-fill btn-sm" type="button" data-cerrar="modalPagoOk">Siguiente cobro</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+    <script src="../js/sistema/datos.js"></script>
+    <script src="../js/sistema/api.js"></script>
+    <script src="../js/sistema/ui.js"></script>
+    <script src="../js/sistema/graficas.js"></script>
+    <script src="../js/sistema/cajero.js"></script>
+</body>
+</html>
