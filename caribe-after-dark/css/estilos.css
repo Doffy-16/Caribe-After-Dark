@@ -1,4 +1,3 @@
-
 :root{
   --noche:#0a0620;        /* fondo principal */
   --noche-2:#120a33;      /* superficies */
@@ -222,3 +221,16 @@ a:hover{color:var(--oro)}
   .hero .luna{width:46px;height:46px;top:30px}
   .seccion{padding:56px 0}
 }
+
+/* ---------- Clima (API Open-Meteo) ---------- */
+.clima{margin-top:26px;background:linear-gradient(135deg,rgba(124,58,237,.22),rgba(34,211,238,.12));border:1px solid var(--borde);border-radius:18px;padding:18px 20px}
+.clima-cab{color:var(--cian);font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+.clima-cuerpo{color:var(--texto-suave)}
+.clima-principal{display:flex;align-items:center;gap:14px}
+.clima-principal i{font-size:2.6rem;color:var(--oro);text-shadow:0 0 18px rgba(246,200,138,.5)}
+.clima-temp{font-family:'Cinzel',serif;font-size:2.2rem;color:#fff}
+.clima-desc{color:#fff;line-height:1.3}
+.clima-desc small{color:var(--texto-suave)}
+.clima-datos{list-style:none;padding:0;margin:10px 0 0;display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem}
+.clima-datos i{color:var(--cian)}
+.clima-fuente{font-size:.75rem;margin:10px 0 0}
