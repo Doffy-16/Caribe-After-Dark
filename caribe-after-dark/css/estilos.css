@@ -222,3 +222,13 @@ a:hover{color:var(--oro)}
   .hero .luna{width:46px;height:46px;top:30px}
   .seccion{padding:56px 0}
 }
+
+/* ---------- Formulario de contacto ---------- */
+.caja-contacto{background:var(--noche-3);border:1px solid var(--borde);border-radius:22px;padding:28px;box-shadow:var(--brillo)}
+.form-check-input{background-color:var(--noche);border-color:var(--borde)}
+.form-check-input:checked{background-color:var(--magenta);border-color:var(--magenta)}
+.form-check-label{color:var(--texto-suave);font-size:.9rem}
+.form-control.is-invalid,.form-select.is-invalid,.form-check-input.is-invalid{border-color:#fb7185}
+.form-control.is-valid,.form-select.is-valid{border-color:#34d399}
+.invalid-feedback{color:#fb7185}
+.contador{color:var(--texto-suave);font-size:.78rem}
