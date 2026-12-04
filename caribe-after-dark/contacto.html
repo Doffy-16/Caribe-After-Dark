@@ -70,6 +70,62 @@
                 <a href="login.html" class="btn-neon-fill"><i class="bi bi-box-arrow-in-right"></i> Iniciar sesión</a>
             </div>
         </section>
+        <section class="seccion" id="escribenos">
+            <div class="container">
+                <div class="titulo-seccion revelar"><h2>Escríbenos</h2><div class="subtitulo">Reservas · Eventos · Sugerencias</div><div class="linea"><i class="bi bi-envelope"></i></div></div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <form id="formContacto" class="caja-contacto revelar" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="contNombre" class="form-label">Nombre completo *</label>
+                                    <input type="text" class="form-control" id="contNombre" name="nombre" autocomplete="name" maxlength="60" required>
+                                    <div class="invalid-feedback">Escribe tu nombre (mínimo 3 letras, sin números).</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contCorreo" class="form-label">Correo electrónico *</label>
+                                    <input type="email" class="form-control" id="contCorreo" name="correo" autocomplete="email" maxlength="80" required>
+                                    <div class="invalid-feedback">Escribe un correo válido, por ejemplo nombre@correo.com.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contTelefono" class="form-label">Celular (opcional)</label>
+                                    <input type="tel" class="form-control" id="contTelefono" name="telefono" autocomplete="tel" inputmode="numeric" maxlength="10" placeholder="3001234567">
+                                    <div class="invalid-feedback">El celular debe tener 10 dígitos y empezar por 3.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contAsunto" class="form-label">Asunto *</label>
+                                    <select class="form-select" id="contAsunto" name="asunto" required>
+                                        <option value="">Selecciona una opción</option>
+                                        <option>Reserva de mesa</option>
+                                        <option>Evento privado</option>
+                                        <option>Sugerencia o comentario</option>
+                                        <option>Trabaja con nosotros</option>
+                                    </select>
+                                    <div class="invalid-feedback">Elige un asunto.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contMensaje" class="form-label">Mensaje *</label>
+                                    <textarea class="form-control" id="contMensaje" name="mensaje" rows="4" maxlength="500" required></textarea>
+                                    <div class="invalid-feedback">El mensaje debe tener entre 20 y 500 caracteres.</div>
+                                    <div class="contador text-end" id="contContador">0/500</div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="contAcepto" name="acepto" required>
+                                        <label class="form-check-label" for="contAcepto">Autorizo el uso de mis datos solo para responder este mensaje (Ley 1581 de 2012).</label>
+                                        <div class="invalid-feedback">Debes aceptar para poder enviar.</div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn-neon-fill"><i class="bi bi-send"></i> Enviar mensaje</button>
+                                    <div class="aviso" id="avisoContacto" role="status"></div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="pie-pagina">
