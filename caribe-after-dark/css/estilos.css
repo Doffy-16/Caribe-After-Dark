@@ -244,3 +244,18 @@ a:hover{color:var(--oro)}
 .clima-datos{list-style:none;padding:0;margin:10px 0 0;display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem}
 .clima-datos i{color:var(--cian)}
 .clima-fuente{font-size:.75rem;margin:10px 0 0}
+
+/* ---------- Galería interactiva ---------- */
+.galeria-filtro.activo{background:rgba(232,63,208,.28)}
+.galeria-item figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--borde);background:var(--noche-3);transition:box-shadow .3s}
+.galeria-item figure:hover{box-shadow:var(--brillo)}
+.galeria-item button{display:block;width:100%;padding:0;border:0;background:none;overflow:hidden;cursor:zoom-in}
+.galeria-item img{width:100%;aspect-ratio:11/10;object-fit:cover;display:block;transition:transform .4s}
+.galeria-item button:hover img,.galeria-item button:focus-visible img{transform:scale(1.07)}
+.galeria-item figcaption{padding:8px 12px;font-size:.85rem;color:var(--texto-suave)}
+.galeria-item img.pixel,.modal-galeria img.pixel{image-rendering:pixelated}
+.modal-galeria{background:var(--noche-3);border:1px solid var(--magenta);border-radius:20px;overflow:hidden;color:var(--texto);box-shadow:0 0 40px rgba(232,63,208,.35)}
+.modal-galeria .modal-header{border-bottom:1px solid var(--borde)}
+.modal-galeria .carousel-item img{max-height:72vh;object-fit:contain;background:#06031a}
+.modal-galeria .carousel-caption{background:rgba(10,6,32,.78);border-radius:12px;padding:6px 14px;left:12%;right:12%;bottom:14px}
+.modal-galeria .carousel-caption p{margin:0}
