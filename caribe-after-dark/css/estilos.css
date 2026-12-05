@@ -1,3 +1,4 @@
+
 :root{
   --noche:#0a0620;        /* fondo principal */
   --noche-2:#120a33;      /* superficies */
@@ -55,7 +56,7 @@ a:hover{color:var(--oro)}
 /* ---------- Portada ---------- */
 .hero{
   position:relative;overflow:hidden;text-align:center;
-  padding:90px 20px 150px;
+  padding:60px 16px 120px;
   background:
     radial-gradient(ellipse at 50% 62%,rgba(232,63,208,.55),transparent 55%),
     linear-gradient(180deg,#0a0620 0%,#2a0f5e 38%,#8b1f8f 66%,#e0489c 82%,#2a0f5e 82.2%,#120a33 100%);
@@ -74,7 +75,7 @@ a:hover{color:var(--oro)}
   opacity:.8;pointer-events:none;
 }
 .hero .luna{
-  position:absolute;top:60px;right:12%;width:70px;height:70px;border-radius:50%;
+  position:absolute;top:30px;right:12%;width:46px;height:46px;border-radius:50%;
   background:radial-gradient(circle at 35% 35%,#fff,#bcd7ff 60%,#7aa0e8);
   box-shadow:0 0 40px rgba(188,215,255,.65);
 }
@@ -87,7 +88,7 @@ a:hover{color:var(--oro)}
 .hero .acciones{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 
 /* ---------- Secciones ---------- */
-.seccion{padding:80px 0}
+.seccion{padding:56px 0}
 .seccion.alt{background:var(--noche-2)}
 .titulo-seccion{text-align:center;margin-bottom:46px}
 .titulo-seccion h2{font-size:clamp(1.6rem,3.5vw,2.3rem)}
@@ -147,7 +148,8 @@ a:hover{color:var(--oro)}
   content:"\F138";font-family:"bootstrap-icons";position:absolute;right:-17px;top:50%;
   transform:translateY(-50%);color:var(--magenta);font-size:1.1rem;z-index:2;
 }
-@media (max-width:991px){.paso::after{display:none}}
+.paso::after{display:none}
+@media (min-width:992px){.paso:not(:last-child)::after{display:block}}
 
 /* ---------- Estadísticas ---------- */
 .dato{text-align:center;padding:10px}
@@ -216,10 +218,11 @@ a:hover{color:var(--oro)}
 .revelar.visible{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.revelar{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
-@media (max-width:768px){
-  .hero{padding:60px 16px 120px}
-  .hero .luna{width:46px;height:46px;top:30px}
-  .seccion{padding:56px 0}
+/* Móvil primero: los estilos base son para celular y se amplían en pantallas medianas en adelante */
+@media (min-width:769px){
+  .hero{padding:90px 20px 150px}
+  .hero .luna{width:70px;height:70px;top:60px}
+  .seccion{padding:80px 0}
 }
 
 /* ---------- Formulario de contacto ---------- */
