@@ -1,4 +1,3 @@
-
 (function () {
     var elementos = document.querySelectorAll('.revelar');
     if (!('IntersectionObserver' in window)) {
@@ -192,4 +191,45 @@
     try { guardado = JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { guardado = null; }
     if (guardado && guardado.datos && Date.now() - guardado.momento < DURACION) pintar(guardado.datos, guardado.momento);
     else consultar();
+})();
+
+// Galería interactiva (index.html): filtros por grupo y visor ampliado con
+// modal y carrusel de Bootstrap. Las diapositivas se generan desde la cuadrícula.
+(function () {
+    var galeria = document.getElementById('galeria');
+    if (!galeria || !window.bootstrap) return;
+    var items = Array.prototype.slice.call(galeria.querySelectorAll('.galeria-item'));
+    var interior = document.getElementById('carruselGaleriaInterior');
+    interior.innerHTML = items.map(function (it, i) {
+        var img = it.querySelector('img');
+        return '<div class="carousel-item' + (i === 0 ? ' active' : '') + '">' +
+            '<img src="' + img.getAttribute('src') + '" class="d-block w-100' + (img.classList.contains('pixel') ? ' pixel' : '') + '" alt="' + img.getAttribute('alt') + '">' +
+            '<div class="carousel-caption"><p>' + it.querySelector('figcaption').textContent + '</p></div></div>';
+    }).join('');
+    var diapositivas = interior.querySelectorAll('.carousel-item');
+    var modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('modalGaleria'));
+    var carrusel = document.getElementById('carruselGaleria');
+    bootstrap.Carousel.getOrCreateInstance(carrusel, { interval: false, touch: true });
+    // Al abrir el visor, el foco pasa al carrusel para que funcionen las flechas del teclado.
+    carrusel.setAttribute('tabindex', '-1');
+    document.getElementById('modalGaleria').addEventListener('shown.bs.modal', function () { carrusel.focus(); });
+
+    items.forEach(function (it, i) {
+        it.querySelector('button').addEventListener('click', function () {
+            Array.prototype.forEach.call(diapositivas, function (d, j) { d.classList.toggle('active', j === i); });
+            modal.show();
+        });
+    });
+
+    var filtros = Array.prototype.slice.call(document.querySelectorAll('.galeria-filtro'));
+    filtros.forEach(function (boton) {
+        boton.addEventListener('click', function () {
+            var grupo = boton.getAttribute('data-grupo');
+            filtros.forEach(function (x) {
+                x.classList.toggle('activo', x === boton);
+                x.setAttribute('aria-pressed', x === boton ? 'true' : 'false');
+            });
+            items.forEach(function (it) { it.hidden = grupo !== 'todo' && it.getAttribute('data-grupo') !== grupo; });
+        });
+    });
 })();
