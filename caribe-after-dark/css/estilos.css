@@ -283,3 +283,10 @@ a:hover{color:var(--oro)}
 .panel-preferencias h2{font-size:1rem;margin-bottom:10px}
 .panel-preferencias .form-check-label{color:var(--texto)}
 .panel-preferencias p{color:var(--texto-suave);font-size:.78rem;margin:8px 0 0}
+
+/* ---------- Animaciones de la portada ---------- */
+@keyframes brillo-luna{0%,100%{box-shadow:0 0 40px rgba(188,215,255,.65)}50%{box-shadow:0 0 70px rgba(188,215,255,.95)}}
+@keyframes neon-titulo{0%,100%{text-shadow:0 0 25px rgba(232,63,208,.8)}50%{text-shadow:0 0 40px rgba(232,63,208,1),0 0 8px #fff}}
+.hero .luna{animation:brillo-luna 4s ease-in-out infinite}
+.hero h1{animation:neon-titulo 3.5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.hero .luna,.hero h1{animation:none}}
