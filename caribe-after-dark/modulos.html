@@ -90,6 +90,35 @@
                 </table></div>
             </div>
         </section>
+
+        <!-- M5 - Paso 5.1: Acordeón de preguntas frecuentes -->
+        <section class="seccion alt" id="preguntas">
+            <div class="container">
+                <div class="titulo-seccion revelar"><h2>Preguntas frecuentes</h2><div class="subtitulo">Uso del sistema</div><div class="linea"><i class="bi bi-question-circle"></i></div></div>
+                <div class="accordion acordeon-neon revelar mx-auto" id="acordeonFaq" style="max-width:860px">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">¿Cómo ingreso a mi módulo?</button></h3>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#acordeonFaq"><div class="accordion-body">Entra a <a href="login.html">Iniciar sesión</a>, elige tu rol y escribe el usuario y la contraseña que te asignó el gerente. El sistema te lleva directamente a las funciones de tu rol.</div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">¿Qué pasa con un pedido después de enviarlo?</button></h3>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#acordeonFaq"><div class="accordion-body">Llega al mismo tiempo a la cola FIFO del bartender y a la caja (con su recibo anticipado). Avanza por los estados recibido, en preparación, listo, entregado y pagado, y en cada etapa queda el responsable y la hora.</div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">¿Cómo se agrega una bebida nueva a la carta?</button></h3>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#acordeonFaq"><div class="accordion-body">El gerente entra a su panel, pestaña <strong>Carta</strong>, y usa <strong>Nueva bebida</strong>. Puede elegir una ilustración del sitio o subir una imagen, que se convierte automáticamente al estilo pixel art. La bebida aparece de inmediato en la carta digital.</div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">¿Dónde se guarda la información?</button></h3>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#acordeonFaq"><div class="accordion-body">En esta versión académica los datos se guardan en el navegador (localStorage), por eso los módulos comparten información cuando se usan en el mismo navegador. Para varios equipos a la vez se necesitaría un servidor y una base de datos.</div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">Olvidé mi contraseña, ¿qué hago?</button></h3>
+                        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#acordeonFaq"><div class="accordion-body">Pídele al gerente que la restablezca desde la pestaña <strong>Personal</strong>, botón <strong>Restablecer contraseña</strong>.</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="pie-pagina">

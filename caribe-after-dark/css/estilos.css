@@ -262,3 +262,11 @@ a:hover{color:var(--oro)}
 .modal-galeria .carousel-item img{max-height:72vh;object-fit:contain;background:#06031a}
 .modal-galeria .carousel-caption{background:rgba(10,6,32,.78);border-radius:12px;padding:6px 14px;left:12%;right:12%;bottom:14px}
 .modal-galeria .carousel-caption p{margin:0}
+
+/* ---------- Acordeón de preguntas frecuentes ---------- */
+.acordeon-neon{--bs-accordion-bg:var(--noche-3);--bs-accordion-color:var(--texto);--bs-accordion-border-color:var(--borde);
+  --bs-accordion-btn-color:#fff;--bs-accordion-active-color:#fff;--bs-accordion-active-bg:rgba(232,63,208,.15);
+  --bs-accordion-btn-focus-box-shadow:var(--brillo);--bs-accordion-border-radius:16px;--bs-accordion-inner-border-radius:15px}
+.acordeon-neon .accordion-button{font-family:'Inter',sans-serif;font-size:1rem;font-weight:500;letter-spacing:0}
+.acordeon-neon .accordion-button::after{filter:invert(1) brightness(1.5)}
+.acordeon-neon .accordion-body{color:var(--texto-suave)}
