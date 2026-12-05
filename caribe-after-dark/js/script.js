@@ -233,3 +233,58 @@
         });
     });
 })();
+
+// Preferencias del visitante guardadas en localStorage: texto más grande y menos animaciones.
+// Se aplican en todas las páginas públicas porque todas cargan este archivo.
+(function () {
+    var CLAVE = 'afterdark_preferencias';
+    var raiz = document.documentElement;
+    var prefs = { textoGrande: false, sinAnimaciones: false };
+    try { prefs = Object.assign(prefs, JSON.parse(localStorage.getItem(CLAVE)) || {}); } catch (e) { /* sin almacenamiento */ }
+
+    function aplicar() {
+        raiz.classList.toggle('pref-texto-grande', !!prefs.textoGrande);
+        raiz.classList.toggle('pref-sin-animaciones', !!prefs.sinAnimaciones);
+    }
+    function guardar() {
+        try { localStorage.setItem(CLAVE, JSON.stringify(prefs)); } catch (e) { /* sin almacenamiento */ }
+        aplicar();
+    }
+    aplicar();
+
+    var boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'btn-preferencias';
+    boton.setAttribute('aria-label', 'Preferencias de visualización');
+    boton.setAttribute('aria-expanded', 'false');
+    boton.setAttribute('aria-controls', 'panelPreferencias');
+    boton.innerHTML = '<i class="bi bi-sliders"></i>';
+
+    var panel = document.createElement('div');
+    panel.className = 'panel-preferencias';
+    panel.id = 'panelPreferencias';
+    panel.hidden = true;
+    panel.innerHTML =
+        '<h2>Preferencias</h2>' +
+        '<div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="prefTexto">' +
+        '<label class="form-check-label" for="prefTexto">Texto más grande</label></div>' +
+        '<div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="prefAnimaciones">' +
+        '<label class="form-check-label" for="prefAnimaciones">Reducir animaciones</label></div>' +
+        '<p>Se guardan en este navegador.</p>';
+
+    document.body.appendChild(boton);
+    document.body.appendChild(panel);
+    var chkTexto = document.getElementById('prefTexto');
+    var chkAnim = document.getElementById('prefAnimaciones');
+    chkTexto.checked = !!prefs.textoGrande;
+    chkAnim.checked = !!prefs.sinAnimaciones;
+
+    function cerrar() { panel.hidden = true; boton.setAttribute('aria-expanded', 'false'); }
+    boton.addEventListener('click', function () {
+        panel.hidden = !panel.hidden;
+        boton.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true');
+    });
+    chkTexto.addEventListener('change', function () { prefs.textoGrande = chkTexto.checked; guardar(); });
+    chkAnim.addEventListener('change', function () { prefs.sinAnimaciones = chkAnim.checked; guardar(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { cerrar(); boton.focus(); } });
+})();
